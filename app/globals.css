@@ -1,1 +1,45 @@
 @import "tailwindcss";
+
+@theme {
+  /* 글꼴 */
+  --font-sans: "Pretendard Variable", Pretendard, sans-serif;
+
+  /* 글자 크기: 12 / 14 / 16 / 18 / 20px, (줄 간격, 자간은 아래 @layer base에서 공통 관리) */
+  --text-xs--line-height: initial;
+  --text-sm--line-height: initial;
+  --text-base--line-height: initial;
+  --text-lg--line-height: initial;
+  --text-xl--line-height: initial;
+
+  /* 색상: Primary */
+  --color-primary-10: #fff4ee;
+  --color-primary-20: #ffe3d6;
+  --color-primary-30: #ffc4a9;
+  --color-primary-40: #ffa77d;
+  --color-primary-50: #ff8747;
+  --color-primary-60: #ff6300;
+
+  /* 색상: Gray (Tailwind 기본 gray 사용X) */
+  --color-gray-*: initial;
+  --color-gray-00: #ffffff;
+  --color-gray-05: #f5f5f5;
+  --color-gray-10: #e5e5e5;
+  --color-gray-20: #d4d4d4;
+  --color-gray-30: #a3a3a3;
+  --color-gray-40: #737373;
+  --color-gray-50: #404040;
+  --color-gray-60: #262626;
+  --color-gray-70: #0a0a0a;
+
+  /* 색상: Error */
+  --color-error-10: #fff4f4;
+  --color-error-60: #eb3339;
+}
+
+/* 줄 간격 140%, 자간 -2% */
+@layer base {
+  body {
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+  }
+}
