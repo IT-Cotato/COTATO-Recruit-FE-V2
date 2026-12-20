@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-브라우저에서 [http://localhost:3000](http://localhost:3000)에 접속합니다. 첫 화면은 `/home`입니다.
+브라우저에서 [http://localhost:3000](http://localhost:3000)에 접속합니다. 첫 화면은 `/`입니다.
 
 ## 검증 명령
 
