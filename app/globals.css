@@ -4,22 +4,12 @@
   /* 글꼴 */
   --font-sans: "Pretendard Variable", Pretendard, sans-serif;
 
-  /* 글자 크기: 12 / 14 / 16 / 18 / 20px, 줄 간격 140%, 자간 -2% */
-  --text-xs: 0.75rem;
-  --text-xs--line-height: 1.4;
-  --text-xs--letter-spacing: -0.02em;
-  --text-sm: 0.875rem;
-  --text-sm--line-height: 1.4;
-  --text-sm--letter-spacing: -0.02em;
-  --text-base: 1rem;
-  --text-base--line-height: 1.4;
-  --text-base--letter-spacing: -0.02em;
-  --text-lg: 1.125rem;
-  --text-lg--line-height: 1.4;
-  --text-lg--letter-spacing: -0.02em;
-  --text-xl: 1.25rem;
-  --text-xl--line-height: 1.4;
-  --text-xl--letter-spacing: -0.02em;
+  /* 글자 크기: 12 / 14 / 16 / 18 / 20px, (줄 간격, 자간은 아래 @layer base에서 공통 관리) */
+  --text-xs--line-height: initial;
+  --text-sm--line-height: initial;
+  --text-base--line-height: initial;
+  --text-lg--line-height: initial;
+  --text-xl--line-height: initial;
 
   /* 색상: Primary */
   --color-primary-10: #fff4ee;
@@ -44,4 +34,12 @@
   /* 색상: Error */
   --color-error-10: #fff4f4;
   --color-error-60: #eb3339;
+}
+
+/* 줄 간격 140%, 자간 -2% */
+@layer base {
+  body {
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+  }
 }
