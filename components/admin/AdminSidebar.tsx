@@ -17,8 +17,7 @@ const menus = [
     label: "모집 관리",
     children: [
       { label: "모집 공고 관리", href: "/admin/recruitments" },
-      { label: "자기소개서 관리", href: "/admin/recruitments/forms" },
-      { label: "모집 안내 메일", href: "/admin/recruitments/emails" },
+      { label: "지원서 관리", href: "/admin/recruitments/forms" },
     ],
   },
   {
@@ -28,6 +27,7 @@ const menus = [
       { label: "발표 관리", href: "/admin/results/announcement" },
     ],
   },
+  { label: "메일 발송", href: "/admin/emails" },
   { label: "화면/콘텐츠 관리", href: "/admin/contents" },
   { label: "회원 권한 관리", href: "/admin/members" },
 ];
