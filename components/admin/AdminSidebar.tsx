@@ -89,7 +89,10 @@ export function AdminSidebar() {
           const isOpen = openMenus[menu.label] ?? hasCurrent;
 
           const handleToggle = () => {
-            setOpenMenus({ ...openMenus, [menu.label]: !isOpen });
+            setOpenMenus((previous) => ({
+              ...previous,
+              [menu.label]: !(previous[menu.label] ?? hasCurrent),
+            }));
           };
 
           return (
