@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
   // 모든 버튼 공통 (비활성일 때는 회색)
-  "inline-flex shrink-0 items-center justify-center gap-1.5 font-semibold whitespace-nowrap transition-colors select-none disabled:pointer-events-none disabled:border-transparent disabled:bg-gray-10 disabled:text-gray-30",
+  "inline-flex shrink-0 items-center justify-center gap-1.5 font-semibold whitespace-nowrap transition-colors select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-60 disabled:pointer-events-none disabled:border-transparent disabled:bg-gray-10 disabled:text-gray-30",
   {
     variants: {
       // 종류: 피그마 레이어 이름(button/primary 등등)과 같음
@@ -36,10 +36,17 @@ const buttonVariants = cva(
 
 type ButtonProps = ButtonPrimitive.Props & VariantProps<typeof buttonVariants>;
 
-function Button({ className, variant, size, ...props }: ButtonProps) {
+function Button({
+  className,
+  variant,
+  size,
+  type = "button",
+  ...props
+}: ButtonProps) {
   return (
     <ButtonPrimitive
       data-slot="button"
+      type={type}
       className={cn(buttonVariants({ variant, size }), className)}
       {...props}
     />
