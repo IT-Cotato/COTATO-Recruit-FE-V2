@@ -25,9 +25,17 @@ const chipVariants = cva(
       // 모양: round(동그란 기본) / square(추가 모집 태그)
       shape: {
         round: "rounded-full",
-        square: "rounded-sm px-1.5 py-0.5",
+        square: "rounded-sm",
       },
     },
+    // 조합별 스타일: 네모 칩(추가 모집)은 여백이 더 좁음
+    compoundVariants: [
+      {
+        shape: "square",
+        size: "md",
+        className: "px-1.5 py-0.5",
+      },
+    ],
     defaultVariants: {
       variant: "gray",
       size: "md",
