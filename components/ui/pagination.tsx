@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 // 쪽 번호·화살표 칸
 const paginationItemVariants = cva(
-  "flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-sm font-semibold transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-60 disabled:pointer-events-none disabled:opacity-30",
+  "flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-60 disabled:pointer-events-none disabled:opacity-30",
   {
     variants: {
       // 지금 쪽 여부: true(주황 배경) / false(회색 글자)
