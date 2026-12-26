@@ -18,7 +18,7 @@ const iconClassName =
 
 // 누르는 칸 (펼쳐지면 테두리 1.5px 주황)
 const dropdownVariants = cva(
-  "group inline-flex shrink-0 cursor-pointer items-center justify-between gap-2 border whitespace-nowrap outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-60 data-popup-open:border-primary-60 data-popup-open:ring-[0.5px] data-popup-open:ring-primary-60",
+  "group inline-flex shrink-0 cursor-pointer items-center justify-between gap-2 border whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-60 data-popup-open:border-primary-60 data-popup-open:ring-[0.5px] data-popup-open:ring-primary-60",
   {
     variants: {
       // field: 필터 (권한: 전체) / badge: 표 안 상태 선택 (합격, 운영진)
