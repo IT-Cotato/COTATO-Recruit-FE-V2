@@ -36,10 +36,13 @@
   --color-error-60: #eb3339;
 }
 
-/* 줄 간격 140%, 자간 -2% */
+/* 줄 간격 140%, 자간 -2% (자간은 글자 크기별로 계산되도록 전체 요소에 적용) */
 @layer base {
+  * {
+    letter-spacing: -0.02em;
+  }
+
   body {
     line-height: 1.4;
-    letter-spacing: -0.02em;
   }
 }
