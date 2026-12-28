@@ -48,6 +48,14 @@ function getVisiblePages(
   return Array.from({ length: end - start + 1 }, (_, index) => start + index);
 }
 
+// 쪽 번호를 1 ~ 전체 쪽 수 안으로 맞추기 (필터·삭제로 전체 쪽 수가 줄었을 때 쓰는 곳에서 사용)
+// 예: 6쪽을 보다가 전체가 3쪽으로 줄면 → 3, 전체가 0쪽이면 → 1
+function getValidPage(page: number, totalPages: number) {
+  if (totalPages < 1) return 1;
+
+  return Math.min(Math.max(page, 1), totalPages);
+}
+
 function Pagination({
   currentPage,
   totalPages,
@@ -108,4 +116,4 @@ function Pagination({
   );
 }
 
-export { Pagination, paginationItemVariants };
+export { getValidPage, Pagination, paginationItemVariants };
