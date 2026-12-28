@@ -113,7 +113,7 @@ function Dropdown<T extends string>({
         >
           <Select.Popup
             className={cn(
-              "flex min-w-(--anchor-width) flex-col gap-0.5 rounded-[10px] border border-gray-10 bg-gray-00 p-1.5 shadow-[0_8px_24px_0_#0000001a] outline-none",
+              "flex min-w-(--anchor-width) flex-col gap-0.5 rounded-[10px] border border-gray-10 bg-gray-00 p-1.5 shadow-[0_8px_24px_0_#0000001a] outline-none max-h-(--available-height) overflow-y-auto",
               menuClassName,
             )}
           >
