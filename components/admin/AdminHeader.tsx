@@ -17,23 +17,23 @@ export function AdminHeader({
   userRole,
 }: AdminHeaderProps) {
   return (
-    <header className="flex h-16 shrink-0 items-center justify-between gap-6 border-b border-gray-10 bg-gray-00 px-12">
+    <header className="flex h-16 shrink-0 [contain:inline-size] items-center justify-between gap-6 border-b border-gray-10 bg-gray-00 px-12">
       <p className="min-w-0 overflow-hidden text-sm text-ellipsis whitespace-pre text-gray-40">
         {breadcrumbs.join("  /  ")}
       </p>
 
-      <div className="flex shrink-0 items-center gap-6 whitespace-nowrap">
+      <div className="flex min-w-0 items-center gap-6 whitespace-nowrap">
         <a
           href={HOMEPAGE_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-1 rounded-sm text-sm text-gray-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-60"
+          className="flex shrink-0 items-center gap-1 rounded-sm text-sm text-gray-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-60"
         >
           홈페이지 보기
           <Image src={extIcon} alt="" />
         </a>
 
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 items-center gap-2">
           {/* 이름 뒤 두 글자 (예: 김도윤 → 도윤) */}
           <span
             aria-hidden
@@ -41,7 +41,7 @@ export function AdminHeader({
           >
             {userName.slice(-2)}
           </span>
-          <p className="text-sm font-semibold text-gray-60">
+          <p className="min-w-0 truncate text-sm font-semibold text-gray-60">
             {userName} · {userRole}
           </p>
         </div>
