@@ -18,6 +18,7 @@ type TabsProps<T extends string> = {
   onChange: (value: T) => void;
   renderPanel?: (value: T) => ReactNode; // 탭별 본문 (탭과 본문을 스크린리더에 연결)
   actions?: ReactNode; // 탭 줄 오른쪽에 붙는 것 (예: 검색바)
+  rowClassName?: string;
   className?: string; // 전체 묶음 (탭 줄과 본문 사이 간격 등)
 };
 
@@ -27,6 +28,7 @@ function Tabs<T extends string>({
   onChange,
   renderPanel,
   actions,
+  rowClassName,
   className,
 }: TabsProps<T>) {
   const handleValueChange = (nextValue: T) => onChange(nextValue);
@@ -37,7 +39,9 @@ function Tabs<T extends string>({
       onValueChange={handleValueChange}
       className={cn("flex flex-col", className)}
     >
-      <div className="flex items-center justify-between gap-6">
+      <div
+        className={cn("flex items-center justify-between gap-6", rowClassName)}
+      >
         <TabsPrimitive.List className="flex">
           {items.map((item) => (
             <TabsPrimitive.Tab

@@ -37,14 +37,7 @@ function AdminShell({
       <Suspense fallback={<div className="w-60 shrink-0" />}>
         <AdminSidebar preview={preview} />
       </Suspense>
-      <main className="flex-1">
-        {preview && (
-          <p className="bg-primary-10 px-4 py-2 text-sm text-gray-70">
-            로컬 관리자 미리보기 · API 연결 없음
-          </p>
-        )}
-        {children}
-      </main>
+      <main className="flex min-w-0 flex-1 flex-col">{children}</main>
     </div>
   );
 
