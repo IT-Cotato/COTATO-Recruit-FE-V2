@@ -24,12 +24,6 @@ const signedOutCodes = new Set([
   "AUTH-010",
 ]);
 
-type AccessCheck = {
-  pathname: string;
-  memberId: string;
-  retry: number;
-};
-
 export function AdminAccessGate({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -39,7 +33,7 @@ export function AdminAccessGate({ children }: { children: ReactNode }) {
     () => null,
   );
   const memberId = session?.member.memberId;
-  const [verified, setVerified] = useState<AccessCheck | null>(null);
+  const [verifiedMemberId, setVerifiedMemberId] = useState<string | null>(null);
   const [failed, setFailed] = useState<{
     pathname: string;
     retry: number;
@@ -50,8 +44,19 @@ export function AdminAccessGate({ children }: { children: ReactNode }) {
     let active = true;
 
     function goToLogin() {
+      setVerifiedMemberId(null);
       const next = `${pathname}${window.location.search}${window.location.hash}`;
       router.replace(`/login?${new URLSearchParams({ next })}`);
+    }
+
+    function denyAccess() {
+      setVerifiedMemberId(null);
+      router.replace("/");
+    }
+
+    function showCheckError() {
+      setVerifiedMemberId(null);
+      setFailed({ pathname, retry });
     }
 
     async function checkAccess() {
@@ -71,11 +76,11 @@ export function AdminAccessGate({ children }: { children: ReactNode }) {
           return;
         }
         if (response.status === 403) {
-          router.replace("/");
+          denyAccess();
           return;
         }
         if (!response.ok) {
-          setFailed({ pathname, retry });
+          showCheckError();
           return;
         }
 
@@ -90,9 +95,9 @@ export function AdminAccessGate({ children }: { children: ReactNode }) {
           member.memberId === current.member.memberId &&
           (member.role === "ADMIN" || member.role === "MASTER")
         ) {
-          setVerified({ pathname, memberId: member.memberId, retry });
+          setVerifiedMemberId(member.memberId);
         } else {
-          router.replace("/");
+          denyAccess();
         }
       } catch (error) {
         if (!active) return;
@@ -103,9 +108,9 @@ export function AdminAccessGate({ children }: { children: ReactNode }) {
           error instanceof AuthError &&
           ["AUTH-002", "AUTH-004"].includes(error.code)
         ) {
-          router.replace("/");
+          denyAccess();
         } else {
-          setFailed({ pathname, retry });
+          showCheckError();
         }
       }
     }
@@ -117,14 +122,10 @@ export function AdminAccessGate({ children }: { children: ReactNode }) {
   }, [pathname, retry, router]);
 
   useEffect(() => {
-    if (verified && verified.memberId !== memberId) router.replace("/");
-  }, [memberId, router, verified]);
+    if (verifiedMemberId && verifiedMemberId !== memberId) router.replace("/");
+  }, [memberId, router, verifiedMemberId]);
 
-  if (
-    verified?.pathname === pathname &&
-    verified.retry === retry &&
-    verified.memberId === memberId
-  ) {
+  if (verifiedMemberId && verifiedMemberId === memberId) {
     return children;
   }
 
