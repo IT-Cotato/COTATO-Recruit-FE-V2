@@ -2,6 +2,7 @@
 
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs";
 
+import { Chip } from "@/components/ui/chip";
 import { cn } from "@/lib/utils";
 
 type TabItem<T extends string = string> = {
@@ -36,9 +37,12 @@ function Tabs<T extends string>({
           >
             {item.label}
             {item.count !== undefined && (
-              <span className="rounded-full bg-gray-10 px-2 py-px text-xs font-semibold text-gray-50 group-data-active:bg-primary-60 group-data-active:text-gray-00">
+              <Chip
+                size="sm"
+                className="group-data-active:bg-primary-60 group-data-active:text-gray-00"
+              >
                 {item.count}
-              </span>
+              </Chip>
             )}
           </TabsPrimitive.Tab>
         ))}
