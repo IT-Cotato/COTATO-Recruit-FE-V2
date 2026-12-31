@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import cotatoLogo from "@/assets/logo/cotato.svg";
-import logo from "@/assets/logo/logo.png";
+import logo from "@/assets/logo/logo.svg";
 
 type SiteHeaderProps = {
   viewer?: { isAdmin: boolean; signOut: () => Promise<void> } | null;
