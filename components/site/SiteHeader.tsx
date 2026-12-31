@@ -14,7 +14,7 @@ export function SiteHeader({ viewer }: SiteHeaderProps) {
   return (
     <header className="flex h-25 w-full items-center justify-between bg-gray-00 px-39">
       <Link href="/" className="flex items-center justify-center gap-4">
-        <Image src={logo} alt="" />
+        <Image src={logo} alt="코테이토 로고" />
         <Image src={cotatoLogo} alt="코테이토 홈" />
       </Link>
 
