@@ -3,11 +3,20 @@ import type { ComponentProps, ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
+type TableProps = ComponentProps<"table"> & {
+  scrollLabel?: string; // 가로 스크롤이 필요한 표의 이름 (넘기면 키보드로 스크롤 영역에 들어갈 수 있음)
+};
+
 // 표 바깥 틀 (테두리, 모서리 12)
-// 칸 너비는 쓰는 곳에서 TableHead의 className(w-[140px] 등)으로 정해요!
-function Table({ className, children, ...props }: ComponentProps<"table">) {
+// 칸 너비는 쓰는 곳에서 TableHead의 className(w-[140px] 등)으로 정해요
+function Table({ scrollLabel, className, children, ...props }: TableProps) {
   return (
-    <div className="[contain:inline-size] overflow-x-auto rounded-xl border border-gray-10 bg-gray-00">
+    <div
+      role={scrollLabel ? "region" : undefined}
+      aria-label={scrollLabel}
+      tabIndex={scrollLabel ? 0 : undefined}
+      className="[contain:inline-size] overflow-x-auto rounded-xl border border-gray-10 bg-gray-00 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-60"
+    >
       <table className={cn("w-full table-fixed", className)} {...props}>
         {children}
       </table>
