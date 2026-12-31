@@ -28,9 +28,11 @@ export function SiteHeader({ viewer }: SiteHeaderProps) {
         <Link href="/faq" className={menuClassName}>
           FAQ
         </Link>
-        <Link href="/mypage" className={menuClassName}>
-          마이페이지
-        </Link>
+        {viewer && (
+          <Link href="/mypage" className={menuClassName}>
+            마이페이지
+          </Link>
+        )}
         {viewer?.isAdmin && (
           <Link href="/admin/applications" className={menuClassName}>
             ADMIN
