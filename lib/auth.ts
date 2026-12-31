@@ -1,3 +1,5 @@
+import { isLocalAdminPreview } from "@/lib/admin-preview";
+
 export const AUTH_API_ORIGIN = "https://recruit-api.cotato.kr";
 const configuredClient = process.env.NEXT_PUBLIC_RECRUIT_AUTH_CLIENT;
 export const authClient =
@@ -142,6 +144,14 @@ export async function authenticatedFetch(
   path: `/api/${string}`,
   init?: RequestInit,
 ) {
+  if (
+    typeof window !== "undefined" &&
+    /^\/admin(?:\/|$)/.test(window.location.pathname) &&
+    isLocalAdminPreview(window.location.host)
+  ) {
+    throw new Error("Authenticated API requests are disabled in admin preview");
+  }
+
   const url = new URL(path, AUTH_API_ORIGIN);
   if (
     url.origin !== AUTH_API_ORIGIN ||

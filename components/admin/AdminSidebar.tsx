@@ -51,7 +51,7 @@ const subMenuStyle =
 const currentStyle =
   "bg-primary-10 font-semibold text-primary-60 hover:bg-primary-10";
 
-export function AdminSidebar() {
+export function AdminSidebar({ preview = false }: { preview?: boolean }) {
   const router = useRouter();
   const currentHref = getCurrentHref(usePathname());
   // 사용자가 직접 펼치거나 접은 메뉴만 저장
@@ -147,22 +147,24 @@ export function AdminSidebar() {
         })}
       </nav>
 
-      <div className="mt-auto">
-        <button
-          type="button"
-          onClick={handleSignOut}
-          disabled={signingOut}
-          className="flex w-full items-center gap-2 px-3 py-2.5 text-sm text-gray-40"
-        >
-          <Image src={logoutIcon} alt="" />
-          로그아웃
-        </button>
-        {signOutError && (
-          <p role="alert" className="px-3 text-sm text-error-60">
-            {signOutError}
-          </p>
-        )}
-      </div>
+      {!preview && (
+        <div className="mt-auto">
+          <button
+            type="button"
+            onClick={handleSignOut}
+            disabled={signingOut}
+            className="flex w-full items-center gap-2 px-3 py-2.5 text-sm text-gray-40"
+          >
+            <Image src={logoutIcon} alt="" />
+            로그아웃
+          </button>
+          {signOutError && (
+            <p role="alert" className="px-3 text-sm text-error-60">
+              {signOutError}
+            </p>
+          )}
+        </div>
+      )}
     </aside>
   );
 }
