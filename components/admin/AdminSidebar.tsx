@@ -2,12 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 
 import logoutIcon from "@/assets/icon/logout.svg";
 import chevDownIcon from "@/assets/icon/chevDown.svg";
 import cotatoLogo from "@/assets/logo/cotato.svg";
+import { signOut } from "@/lib/auth";
 import { cn } from "@/lib/utils";
 
 // 1. 메뉴 목록
@@ -51,9 +52,24 @@ const currentStyle =
   "bg-primary-10 font-semibold text-primary-60 hover:bg-primary-10";
 
 export function AdminSidebar() {
+  const router = useRouter();
   const currentHref = getCurrentHref(usePathname());
   // 사용자가 직접 펼치거나 접은 메뉴만 저장
   const [openMenus, setOpenMenus] = useState<Record<string, boolean>>({});
+  const [signingOut, setSigningOut] = useState(false);
+  const [signOutError, setSignOutError] = useState("");
+
+  async function handleSignOut() {
+    setSignOutError("");
+    setSigningOut(true);
+    try {
+      await signOut();
+      router.replace("/");
+    } catch {
+      setSignOutError("로그아웃하지 못했습니다. 다시 시도해 주세요.");
+      setSigningOut(false);
+    }
+  }
 
   return (
     <aside className="sticky top-0 flex h-screen w-60 shrink-0 flex-col overflow-y-auto border-r border-gray-10 bg-gray-00 px-4 pt-8 pb-7">
@@ -131,14 +147,22 @@ export function AdminSidebar() {
         })}
       </nav>
 
-      {/* TODO: 로그아웃 API 연결 */}
-      <button
-        type="button"
-        className="mt-auto flex items-center gap-2 px-3 py-2.5 text-sm text-gray-40"
-      >
-        <Image src={logoutIcon} alt="" />
-        로그아웃
-      </button>
+      <div className="mt-auto">
+        <button
+          type="button"
+          onClick={handleSignOut}
+          disabled={signingOut}
+          className="flex w-full items-center gap-2 px-3 py-2.5 text-sm text-gray-40"
+        >
+          <Image src={logoutIcon} alt="" />
+          로그아웃
+        </button>
+        {signOutError && (
+          <p role="alert" className="px-3 text-sm text-error-60">
+            {signOutError}
+          </p>
+        )}
+      </div>
     </aside>
   );
 }
