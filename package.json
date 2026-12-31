@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:https": "NEXT_PUBLIC_RECRUIT_AUTH_CLIENT=local next dev --hostname local-recruit.cotato.kr --port 3000 --experimental-https --experimental-https-key certs/local-key.pem --experimental-https-cert certs/local.pem",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
