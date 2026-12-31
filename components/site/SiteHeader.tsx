@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState, useSyncExternalStore } from "react";
 
 import cotatoLogo from "@/assets/logo/cotato.svg";
@@ -38,6 +38,7 @@ function LoginLink() {
 }
 
 export function SiteHeader({ checkSession }: { checkSession: boolean }) {
+  const router = useRouter();
   const session = useSyncExternalStore(
     subscribeToSession,
     getSession,
@@ -85,6 +86,10 @@ export function SiteHeader({ checkSession }: { checkSession: boolean }) {
     setSigningOut(true);
     try {
       await signOut();
+      const { pathname } = window.location;
+      if (pathname === "/mypage" || pathname.startsWith("/mypage/")) {
+        router.replace("/");
+      }
     } catch {
       setError("로그아웃하지 못했습니다. 다시 시도해 주세요.");
     } finally {
