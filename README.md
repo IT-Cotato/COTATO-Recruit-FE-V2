@@ -13,22 +13,6 @@ npm run dev
 
 브라우저에서 [http://localhost:3000](http://localhost:3000)에 접속합니다. 첫 화면은 `/`입니다.
 
-## Google 로그인 로컬 실행
-
-로컬 로그인도 운영 API와 회원 DB를 사용합니다. 테스트용 Google 계정과 별도 브라우저 프로필을 사용하세요. 같은 프로필에서는 운영과 로컬 프론트가 API 인증 쿠키를 공유합니다.
-
-1. `/etc/hosts`에 `127.0.0.1 local-recruit.cotato.kr`을 추가합니다.
-2. `mkcert` 설치 후 `mkcert -install`을 실행합니다. 프로젝트 루트에서 인증서를 생성합니다.
-
-   ```bash
-   mkdir -p certs
-   mkcert -key-file certs/local-key.pem -cert-file certs/local.pem local-recruit.cotato.kr
-   ```
-
-3. `npm run dev:https`를 실행하고 [로컬 HTTPS 로그인 페이지](https://local-recruit.cotato.kr:3000/login)를 엽니다.
-
-운영 빌드에는 `NEXT_PUBLIC_RECRUIT_AUTH_CLIENT=web`을 설정합니다. Google OAuth 자격 증명과 콜백은 백엔드에서 관리합니다.
-
 ## 검증 명령
 
 | 명령                   | 용도                                        |
