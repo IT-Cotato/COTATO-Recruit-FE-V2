@@ -13,29 +13,77 @@ import { Input } from "@/components/ui/input";
 import { Tabs } from "@/components/ui/tabs";
 import { getSession, subscribeToSession } from "@/lib/auth";
 
+import {
+  partLabels,
+  type Recruitment,
+  RecruitmentTable,
+  statusLabels,
+} from "./RecruitmentTable";
+
 const partTabs = [
   { value: "all", label: "전체" },
-  { value: "pm", label: "Product Manager" },
-  { value: "design", label: "Design" },
-  { value: "frontend", label: "FrontEnd" },
-  { value: "backend", label: "BackEnd" },
+  ...Object.entries(partLabels).map(([value, label]) => ({ value, label })),
 ];
 
-const totalRecruitmentCount = 0;
-
-const statusOptions = [
-  { value: "all", label: "전체", count: totalRecruitmentCount },
-  { value: "scheduled", label: "모집 예정", count: 0 },
-  { value: "open", label: "모집 중", count: 3 },
-  { value: "closed", label: "모집 마감", count: 1 },
-  { value: "draft", label: "임시저장", count: 1 },
+const exampleRecruitments: Recruitment[] = [
+  {
+    id: 1,
+    part: "pm",
+    title: "코테이토 15기 Product Manager 파트 모집",
+    publication: "공개 · 등록 11.24 김도윤",
+    deadline: "2026.12.20 (일) 23:59",
+    status: "open",
+    daysRemaining: 20,
+    applicants: 24,
+    updated: "11.28 14:20 · 김도윤",
+  },
+  {
+    id: 2,
+    part: "design",
+    title: "코테이토 15기 Design 파트 모집",
+    publication: "공개 · 등록 11.24 박지호",
+    deadline: "2026.12.20 (일) 23:59",
+    status: "open",
+    daysRemaining: 20,
+    applicants: 12,
+    updated: "11.26 10:05 · 박지호",
+  },
+  {
+    id: 3,
+    part: "frontend",
+    title: "코테이토 15기 FrontEnd 파트 모집",
+    publication: "공개 · 등록 11.20 김도윤",
+    deadline: "2026.12.13 (일) 23:59",
+    status: "closed",
+    applicants: 18,
+    updated: "11.29 18:00 · 최하린",
+  },
+  {
+    id: 4,
+    part: "frontend",
+    title: "코테이토 15기 FrontEnd 파트 추가 모집",
+    publication: "공개 · 등록 11.30 최하린",
+    deadline: "2026.12.27 (일) 23:59",
+    status: "open",
+    daysRemaining: 27,
+    applicants: 3,
+    updated: "11.30 15:40 · 최하린",
+    additional: true,
+  },
+  {
+    id: 5,
+    part: "backend",
+    title: "코테이토 15기 BackEnd 파트 모집",
+    publication: "비공개 · 임시저장",
+    deadline: "2026.12.27 (일) 23:59",
+    status: "draft",
+    applicants: null,
+    updated: "11.30 09:12 · 김도윤",
+  },
 ];
-
-const summaryOptions = statusOptions.filter(
-  ({ value }) => value !== "scheduled",
-);
 
 export default function AdminRecruitmentsPage() {
+  const [recruitments, setRecruitments] = useState(exampleRecruitments);
   const [part, setPart] = useState("all");
   const [status, setStatus] = useState("all");
   const [search, setSearch] = useState("");
@@ -45,6 +93,31 @@ export default function AdminRecruitmentsPage() {
     () => null,
   );
   const member = session?.member;
+
+  const statusOptions = [
+    { value: "all", label: "전체", count: recruitments.length },
+    ...Object.entries(statusLabels).map(([value, label]) => ({
+      value,
+      label,
+      count: recruitments.filter((item) => item.status === value).length,
+    })),
+  ];
+  const summaryOptions = statusOptions.filter(
+    ({ value }) => value !== "scheduled",
+  );
+  const keyword = search.trim().toLowerCase();
+  const visibleRecruitments = recruitments.filter(
+    (item) =>
+      (part === "all" || item.part === part) &&
+      (status === "all" || item.status === status) &&
+      item.title.toLowerCase().includes(keyword),
+  );
+
+  function handleStatusChange(id: number, next: "open" | "closed") {
+    setRecruitments((items) =>
+      items.map((item) => (item.id === id ? { ...item, status: next } : item)),
+    );
+  }
 
   return (
     <>
@@ -112,23 +185,33 @@ export default function AdminRecruitmentsPage() {
         />
 
         {/* table */}
-        <div className="flex w-full rounded-xl border border-gray-10 bg-gray-00">
-          {totalRecruitmentCount > 0 ? (
-            <table className="w-full">
-              <thead>{/* 공고 목록 헤더 */}</thead>
-              <tbody>{/* 공고 목록 행 */}</tbody>
-            </table>
-          ) : (
-            <div className="flex flex-col w-full h-115 items-center justify-center gap-3 p-6">
-              <h1 className="text-xl font-bold text-gray-70">아직 등록된 모집 공고가 없어요</h1>
-              <p className="text-sm text-gray-40">15기 모집을 시작하려면 파트별 모집 공고를 등록해 주세요.</p>
-              <Button className="h-10 gap-2">
-                <Plus aria-hidden className="size-4" />
-                모집 공고 등록
-              </Button>
-            </div>
-          )}
-        </div>
+        {visibleRecruitments.length > 0 ? (
+          <RecruitmentTable
+            items={visibleRecruitments}
+            onStatusChange={handleStatusChange}
+          />
+        ) : (
+          <div className="flex h-115 w-full flex-col items-center justify-center gap-3 rounded-xl border border-gray-10 bg-gray-00 p-6">
+            {recruitments.length === 0 ? (
+              <>
+                <h2 className="text-xl font-bold text-gray-70">
+                  아직 등록된 모집 공고가 없어요
+                </h2>
+                <p className="text-sm text-gray-40">
+                  15기 모집을 시작하려면 파트별 모집 공고를 등록해 주세요.
+                </p>
+                <Button className="h-10 gap-2">
+                  <Plus aria-hidden className="size-4" />
+                  모집 공고 등록
+                </Button>
+              </>
+            ) : (
+              <h2 className="text-xl font-bold text-gray-70">
+                조건에 맞는 모집 공고가 없어요
+              </h2>
+            )}
+          </div>
+        )}
       </div>
     </>
   );

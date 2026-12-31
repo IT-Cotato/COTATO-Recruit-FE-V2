@@ -47,6 +47,7 @@ type DropdownTone = NonNullable<VariantProps<typeof dropdownVariants>["tone"]>;
 type DropdownOption<T extends string = string> = {
   value: T;
   label: string;
+  triggerLabel?: string;
   count?: number; // 오른쪽 숫자 (예: 모집 중 3)
   description?: string; // 아래 설명 (예: 어드민 페이지 접근)
   tone?: DropdownTone; // badge에서 이 항목을 고르면 바뀌는 칸 색
@@ -78,7 +79,8 @@ function Dropdown<T extends string>({
   const selectedOption = options.find((option) => option.value === value);
   const tone =
     variant === "badge" ? (selectedOption?.tone ?? "gray") : undefined;
-  const label = selectedOption?.label ?? placeholder;
+  const label =
+    selectedOption?.triggerLabel ?? selectedOption?.label ?? placeholder;
 
   const handleValueChange = (nextValue: T | null) => {
     if (nextValue !== null) onChange(nextValue);
